@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assignment 1.4 — Model Prediction and Algorithms</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Georgia, serif;
+      font-size: 17px;
+      line-height: 1.8;
+      color: #222;
+      background: #f5f5f5;
+      padding: 2rem 1rem;
+    }
+
+    .page {
+      max-width: 740px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 3rem 2.5rem;
+      border: 1px solid #ddd;
+    }
+
+    header {
+      border-bottom: 2px solid #222;
+      padding-bottom: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    header .label {
+      font-family: sans-serif;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      background: #222;
+      color: #fff;
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      margin-bottom: 0.7rem;
+    }
+
+    header h1 {
+      font-size: 1.45rem;
+      font-weight: bold;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      color: #666;
+      margin-top: 0.25rem;
+      font-family: sans-serif;
+    }
+
+    h2 {
+      font-family: sans-serif;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #555;
+      margin-top: 2.5rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid #ddd;
+    }
+
+    h3 {
+      font-size: 1rem;
+      font-weight: bold;
+      margin-top: 1.6rem;
+      margin-bottom: 0.4rem;
+    }
+
+    p { margin-bottom: 0.85rem; }
+
+    ul, ol {
+      padding-left: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    li { margin-bottom: 0.35rem; }
+
+    blockquote {
+      border-left: 3px solid #ccc;
+      margin: 1rem 0;
+      padding: 0.5rem 1rem;
+      color: #555;
+      font-style: italic;
+      background: #f9f9f9;
+    }
+
+    blockquote p { margin-bottom: 0; }
+
+    hr {
+      border: none;
+      border-top: 1px solid #e8e8e8;
+      margin: 2.5rem 0;
+    }
+
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid #e8e8e8;
+      font-family: sans-serif;
+      font-size: 0.8rem;
+      color: #aaa;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <span class="label">Machine Learning</span>
+    <h1>Model Prediction and Algorithms</h1>
+    <p>Assignment 1.4 &mdash; Fruit Classification using a Decision Tree</p>
+  </header>
+
+  <!-- Part 1 -->
+  <h2>Part 1 &mdash; Dataset Understanding</h2>
+  <p>
+    The Fruit Classification Dataset from Kaggle is a collection of images and feature attributes
+    extracted from various fruits such as apples, bananas, oranges, grapes, mangoes, and more.
+    The dataset contains the following key attributes:
+  </p>
+  <ul>
+    <li><strong>Label</strong> &mdash; the target class (what fruit it is)</li>
+    <li><strong>Color</strong> &mdash; RGB or HSV values of the predominant color of the fruit</li>
+    <li><strong>Size / Diameter</strong> &mdash; how large the fruit is (small, medium, large)</li>
+    <li><strong>Weight</strong> &mdash; measured in grams</li>
+    <li><strong>Shape</strong> &mdash; round, elongated, oval, etc.</li>
+  </ul>
+  <p>
+    Together, these features enable a model to differentiate between the various types of fruit.
+    The aim is to train a model that can read these features and accurately identify the type of fruit.
+  </p>
+
+  <hr>
+
+  <!-- Part 2 -->
+  <h2>Part 2 &mdash; Method Choice</h2>
+  <p>I chose a <strong>Decision Tree</strong> to classify the fruits in this dataset.</p>
+
+  <hr>
+
+  <!-- Part 3 -->
+  <h2>Part 3 &mdash; Step-by-Step Classification Process</h2>
+
+  <h3>Step 1 &mdash; Collect and Prepare the Dataset</h3>
+  <p>
+    First, load the fruit dataset. The rows are fruit samples and the columns are features
+    (color, size, weight, texture, shape). Make sure the data is clean &mdash; fill in missing
+    values with the average for numeric features, or the most common value for categorical features.
+    This provides the algorithm with a uniform set of examples to learn from.
+  </p>
+
+  <h3>Step 2 &mdash; Identify the Target Variable</h3>
+  <p>
+    The target variable is the fruit label (e.g., Apple, Banana, Orange). This is what the Decision
+    Tree will learn to predict. The remaining columns are the input features used for prediction.
+  </p>
+
+  <h3>Step 3 &mdash; Select the Root Node (Best Splitting Feature)</h3>
+  <p>
+    The Decision Tree starts with the question: &ldquo;Which single feature best distinguishes the
+    fruits into different groups?&rdquo; It answers this using a measure called
+    <strong>Gini Impurity</strong> or <strong>Information Gain</strong>. The feature that splits
+    the data into the most pure groups is selected as the root node.
+  </p>
+  <blockquote>
+    <p>Example: Color might be the best first split. One branch may have mostly yellow fruits
+    (bananas) and another may have mostly red/green fruits (apples and grapes).</p>
+  </blockquote>
+
+  <h3>Step 4 &mdash; Create Branches for Each Value</h3>
+  <p>For the chosen feature, one branch is created for each value or range. Splitting on Color might produce:</p>
+  <ul>
+    <li>Branch A: Yellow &rarr; probably Banana or Mango</li>
+    <li>Branch B: Red/Green &rarr; probably Apple or Grape</li>
+    <li>Branch C: Orange &rarr; probably Orange or Peach</li>
+  </ul>
+
+  <h3>Step 5 &mdash; Recursive Splitting</h3>
+  <p>
+    For each branch, the algorithm repeats the process &mdash; asking which remaining feature
+    best separates the fruits further.
+  </p>
+  <blockquote>
+    <p>
+      Example: In Branch A (Yellow fruits), the next best feature might be Size.<br>
+      &bull; Large + Yellow &rarr; Mango<br>
+      &bull; Small/Medium + Yellow &rarr; Banana
+    </p>
+  </blockquote>
+  <p>This continues recursively until a stopping condition is reached.</p>
+
+  <h3>Step 6 &mdash; Stopping Conditions</h3>
+  <p>The tree stops splitting a branch when any of the following occurs:</p>
+  <ul>
+    <li>All fruits in the branch belong to the same class (the group is pure).</li>
+    <li>No remaining features offer any further separation.</li>
+    <li>The number of fruits in the branch falls below a minimum threshold (e.g., fewer than 5).</li>
+  </ul>
+  <p>The branch becomes a <strong>leaf node</strong>, labeled with the most frequent fruit type in that group.</p>
+
+  <h3>Step 7 &mdash; Build the Full Tree</h3>
+  <p>
+    After all branches have been split and leaf nodes assigned, the complete Decision Tree is built.
+    It resembles a flowchart of yes/no or value-based questions, with the root at the top and fruit
+    classifications at the bottom.
+  </p>
+
+  <h3>Step 8 &mdash; Classify a New Fruit Sample</h3>
+  <p>To classify a new, unseen fruit:</p>
+  <ol>
+    <li>Start at the root node and test the fruit's feature against the split condition.</li>
+    <li>Follow the matching branch.</li>
+    <li>At each internal node, evaluate the next feature and follow the corresponding branch.</li>
+    <li>Continue until reaching a leaf node.</li>
+    <li>The label at the leaf node is the predicted fruit type.</li>
+  </ol>
+  <blockquote>
+    <p>
+      Example: Is the fruit yellow? &rarr; Yes &rarr; Branch A<br>
+      Is the size large? &rarr; Yes &rarr; Leaf Node: <strong>Mango &#10003;</strong>
+    </p>
+  </blockquote>
+
+  <h3>Step 9 &mdash; Evaluate Model Accuracy</h3>
+  <p>
+    Split the dataset into a training set (80%) and a test set (20%). Train the tree on the
+    training set, then compare its predictions on the test set to the actual labels. Calculate
+    accuracy (percentage of correct predictions) to determine how well the model learned.
+  </p>
+
+  <hr>
+
+  <!-- Part 4 -->
+  <h2>Part 4 &mdash; Why Decision Tree?</h2>
+  <p>I chose the <strong>Decision Tree</strong> for the following reasons:</p>
+  <ol>
+    <li>
+      <strong>Mixed feature types</strong> &mdash; The dataset contains both numeric features
+      (weight, size) and categorical features (color, shape). Decision Trees handle both types
+      naturally without requiring feature scaling or transformation.
+    </li>
+    <li>
+      <strong>Interpretability</strong> &mdash; A Decision Tree produces a human-readable flowchart
+      of rules (e.g., &ldquo;If yellow AND large &rarr; Mango&rdquo;), making it easy to verify
+      the model's logic against real-world knowledge.
+    </li>
+    <li>
+      <strong>Multi-class classification</strong> &mdash; Fruits come in many distinct named
+      categories. Decision Trees are built for labeled, multi-class classification. K-means produces
+      unlabeled clusters that require an extra step to assign fruit names.
+    </li>
+    <li>
+      <strong>No distribution assumption</strong> &mdash; Decision Trees make no assumption that
+      the data follows a normal or spherical distribution, adapting to whatever decision boundaries
+      naturally emerge.
+    </li>
+    <li>
+      <strong>Color and shape are strong discriminators</strong> &mdash; Fruits differ most visibly
+      by color and shape, and Decision Trees excel when a small number of features cleanly separate
+      classes.
+    </li>
+  </ol>
+  <p>
+    In summary, a Decision Tree is the most natural fit for a labeled, multi-class, mixed-feature
+    dataset like this one, offering both predictive accuracy and transparent, explainable results.
+  </p>
+
+
+</div>
+</body>
+</html>
